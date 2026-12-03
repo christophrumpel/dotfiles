@@ -56,3 +56,9 @@ autoload -Uz compinit && compinit
 
 # Herd injected PHP 8.6 configuration.
 export HERD_PHP_86_INI_SCAN_DIR="/Users/christophrumpel/Library/Application Support/Herd/config/php/86"
+
+# Laravel CLI comes from Herd (it keeps it updated). Warn if another install
+# (e.g. the standalone ~/.laravel/bin one) sneaks in and shadows it.
+if [[ "$(whence -p laravel)" != "$HOME/Library/Application Support/Herd/bin/"* ]]; then
+  print -P "%F{yellow}⚠ laravel resolves to $(whence -p laravel), not Herd's copy. Remove that install and its line from your shell config.%f"
+fi
